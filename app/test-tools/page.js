@@ -31,7 +31,7 @@ export default function TestToolsPage() {
     const requests = Array.from({ length: 10 }).map((_, index) =>
       axios.post("/api/leads", {
         name: `Test Customer ${Date.now()}-${index}`,
-        phone: `${Date.now()}${index}`.slice(0, 10),
+        phone: `9${Date.now().toString().slice(-7)}${index}${Math.floor(Math.random() * 9)}`,
         city: "Hyderabad",
         service_id: (index % 3) + 1,
         description: "Generated from test tools",
