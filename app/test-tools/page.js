@@ -9,7 +9,7 @@ export default function TestToolsPage() {
   const resetQuota = async () => {
     setMessage("Resetting quota...");
     const res = await axios.post("/api/webhook/reset-quota", {
-      event_key: "quota-reset-may-2026",
+      event_key: `quota-reset-${Date.now()}`,
     });
     setMessage(res.data.message);
   };
